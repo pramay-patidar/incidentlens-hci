@@ -1,6 +1,7 @@
 
 import streamlit as st
-from app import load_incidents, visible_case, score_diagnosis
+from app import load_incidents, score_diagnosis
+from ai_engine import analyze_incident, MODEL
 
 st.set_page_config(
     page_title="IncidentLens",
@@ -10,13 +11,15 @@ st.set_page_config(
 
 st.title("IncidentLens")
 st.caption("Explainable AI for Banking IT Incident Diagnosis")
+st.info("Development prototype — synthetic banking data only.")
 
-st.info("Practice prototype — synthetic data and simulated AI.")
+# Store AI responses during the current session
+if "ai_results" not in st.session_state:
+    st.session_state.ai_results = {}
 
-# Load existing incident data
 incidents = load_incidents()
 
-# Sidebar navigation
+# Sidebar
 st.sidebar.header("Incident Selection")
 
 incident = st.sidebar.selectbox(
@@ -35,17 +38,22 @@ condition = st.sidebar.radio(
     }[x]
 )
 
-# Retrieve information for the selected mode
-view = visible_case(incident, condition)
+source = st.sidebar.radio(
+    "Recommendation source",
+    ["Live Ollama", "Scripted practice"]
+)
 
-st.header(view["title"])
+st.sidebar.caption("Local model: " + MODEL)
+
+st.header(incident["title"])
 
 left, right = st.columns(2)
 
+# Display system logs
 with left:
     st.subheader("System Logs")
 
-    for log in view["logs"]:
+    for log in incident["logs"]:
         message = log["id"] + ": " + log["text"]
 
         if "ERROR" in log["text"]:
@@ -55,34 +63,64 @@ with left:
         else:
             st.text(message)
 
+# Display diagnosis and AI recommendations
 with right:
     st.subheader("Incident Analysis")
 
     if condition == "A":
         st.write("Analyze the logs independently.")
 
-    if condition in ["B", "C"]:
-        st.info(
-            "Simulated recommendation: "
-            + view["recommendation"]
-        )
+    else:
+        if source == "Live Ollama":
+            cache_key = MODEL + ":" + incident["id"]
 
-    if condition == "C":
-        st.subheader("Supporting Evidence")
+            if cache_key not in st.session_state.ai_results:
+                if st.button("Generate AI Analysis"):
+                    try:
+                        with st.spinner("Analyzing incident..."):
+                            result = analyze_incident(incident)
 
-        for log in view["logs"]:
-            if log["id"] in view["evidence_ids"]:
-                st.write(log["id"] + ": " + log["text"])
+                        st.session_state.ai_results[cache_key] = result
 
-        st.subheader("Explanation")
-        st.write(view["explanation"])
+                    except Exception as e:
+                        st.error("AI analysis failed: " + str(e))
 
+            result = st.session_state.ai_results.get(cache_key)
+
+            if result is None:
+                st.info("Generate the AI analysis to continue.")
+                st.stop()
+
+            st.caption("Generated locally by " + MODEL)
+
+        else:
+            result = incident["mock_recommendation"]
+            st.caption("Simulated recommendation — practice only")
+
+        st.subheader("Suggested Root Cause")
+        st.info(result["cause"])
+
+        if condition == "C":
+            st.subheader("Supporting Evidence")
+
+            for log in incident["logs"]:
+                if log["id"] in result["evidence_ids"]:
+                    st.write(log["id"] + ": " + log["text"])
+
+            st.subheader("AI Explanation")
+            st.write(result["explanation"])
+
+            if result.get("uncertainty"):
+                st.subheader("Uncertainty")
+                st.warning(result["uncertainty"])
+
+    # Human diagnosis
     with st.form(
-        key=f"diagnosis_{incident['id']}_{condition}"
+        key=f"diagnosis_{incident['id']}_{condition}_{source}"
     ):
         answer = st.radio(
             "Select your diagnosis",
-            view["options"],
+            incident["options"],
             index=None
         )
 
@@ -93,6 +131,7 @@ with right:
     if submitted:
         if answer is None:
             st.warning("Please select a diagnosis.")
+
         else:
             if score_diagnosis(incident, answer):
                 st.success("Correct diagnosis!")
@@ -103,4 +142,3 @@ with right:
                 "Expected root cause:",
                 incident["ground_truth"]
             )
-
