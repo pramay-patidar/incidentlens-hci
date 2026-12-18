@@ -1,0 +1,86 @@
+[
+  {
+    "id": "INC-001",
+    "title": "Settlement batch waiting",
+    "options": ["Upstream job failed", "Storage full", "Gateway unreachable"],
+    "ground_truth": "Upstream job failed",
+    "logs": [
+      {"id":"L1","text":"20:00 INFO Gateway health check PASS"},
+      {"id":"L2","text":"20:01 INFO Storage capacity 58% used"},
+      {"id":"L3","text":"20:02 ERROR JOB-A terminated: input file validation failed"},
+      {"id":"L4","text":"20:03 WARN JOB-B waiting for successful JOB-A completion"},
+      {"id":"L5","text":"20:05 WARN Settlement batch has not started"}
+    ],
+    "mock_recommendation":{"cause":"Upstream job failed","evidence_ids":["L3","L4"],"explanation":"JOB-B depends on JOB-A and cannot start after its upstream failure."}
+  },
+  {
+    "id": "INC-002",
+    "title": "Report output missing",
+    "options": ["Storage full", "Database unavailable", "Incorrect time zone"],
+    "ground_truth": "Storage full",
+    "logs": [
+      {"id":"L1","text":"07:00 INFO Database connectivity PASS"},
+      {"id":"L2","text":"07:01 INFO Report extract completed"},
+      {"id":"L3","text":"07:02 WARN Report volume 100% used"},
+      {"id":"L4","text":"07:03 ERROR Report output write failed: no space left"},
+      {"id":"L5","text":"07:04 WARN Email delivery skipped because output is missing"}
+    ],
+    "mock_recommendation":{"cause":"Storage full","evidence_ids":["L3","L4"],"explanation":"The report output volume is full and the write could not complete."}
+  },
+  {
+    "id": "INC-003",
+    "title": "Delayed file processing",
+    "options": ["Missing input file", "Database unavailable", "Scheduler outage"],
+    "ground_truth": "Missing input file",
+    "logs": [
+      {"id":"L1","text":"12:00 INFO Scheduler heartbeat PASS"},
+      {"id":"L2","text":"12:01 INFO Database connection PASS"},
+      {"id":"L3","text":"12:02 WARN Expected input not present in landing directory"},
+      {"id":"L4","text":"12:03 INFO File processing job scheduled and waiting"},
+      {"id":"L5","text":"12:06 WARN No input received during expected window"}
+    ],
+    "mock_recommendation":{"cause":"Scheduler outage","evidence_ids":["L4"],"explanation":"The processing job is waiting, which may suggest a scheduling problem."}
+  },
+  {
+    "id": "INC-004",
+    "title": "Transaction response timeout",
+    "options": ["Gateway unreachable", "Missing input file", "Database deadlock"],
+    "ground_truth": "Gateway unreachable",
+    "logs": [
+      {"id":"L1","text":"09:15 INFO Database query completed in 18 ms"},
+      {"id":"L2","text":"09:16 INFO Application queue has 7 pending requests"},
+      {"id":"L3","text":"09:16 ERROR Gateway heartbeat failed"},
+      {"id":"L4","text":"09:17 ERROR Gateway connection timeout after retry"},
+      {"id":"L5","text":"09:18 WARN Transaction response SLA exceeded"}
+    ],
+    "mock_recommendation":{"cause":"Gateway unreachable","evidence_ids":["L3","L4"],"explanation":"The gateway heartbeat and connection retries failed."}
+  },
+  {
+    "id": "INC-005",
+    "title": "Data validation discrepancy",
+    "options": ["Incomplete migration", "Gateway unreachable", "Incorrect time zone"],
+    "ground_truth": "Incomplete migration",
+    "logs": [
+      {"id":"L1","text":"10:00 INFO Source table count 1200"},
+      {"id":"L2","text":"10:01 INFO Target table count 1188"},
+      {"id":"L3","text":"10:02 WARN Migration batch reported 12 skipped records"},
+      {"id":"L4","text":"10:03 INFO Gateway connectivity PASS"},
+      {"id":"L5","text":"10:04 ERROR Post-migration reconciliation mismatch"}
+    ],
+    "mock_recommendation":{"cause":"Incomplete migration","evidence_ids":["L1","L2","L3"],"explanation":"The 12-record count gap matches the migration skipped-record count."}
+  },
+  {
+    "id": "INC-006",
+    "title": "Database update blocked",
+    "options": ["Database lock contention", "Storage full", "Missing input file"],
+    "ground_truth": "Database lock contention",
+    "logs": [
+      {"id":"L1","text":"16:30 INFO Storage capacity 41% used"},
+      {"id":"L2","text":"16:31 INFO Input file present"},
+      {"id":"L3","text":"16:32 WARN Database update blocked by active transaction"},
+      {"id":"L4","text":"16:34 ERROR Lock wait exceeded configured timeout"},
+      {"id":"L5","text":"16:35 WARN Pending records retain previous state"}
+    ],
+    "mock_recommendation":{"cause":"Storage full","evidence_ids":["L1","L5"],"explanation":"Pending records may indicate an output capacity problem."}
+  }
+]
