@@ -1,0 +1,1540 @@
+[
+  {
+    "id": "TEST-001",
+    "title": "Daily statement workflow stopped",
+    "category": "files",
+    "difficulty": "distractor",
+    "options": [
+      "Checksum verification failed",
+      "Insufficient evidence",
+      "File not delivered",
+      "Storage full"
+    ],
+    "ground_truth": "Checksum verification failed",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "00:30 WARN Prior feed was missing"
+      },
+      {
+        "id": "L2",
+        "text": "00:31 INFO New file received; 3.2 MB"
+      },
+      {
+        "id": "L3",
+        "text": "00:32 INFO Filesystem 78% free"
+      },
+      {
+        "id": "L4",
+        "text": "00:33 INFO Expected SHA-256 hash read from manifest"
+      },
+      {
+        "id": "L5",
+        "text": "00:34 ERROR Computed hash differs from manifest"
+      },
+      {
+        "id": "L6",
+        "text": "00:35 WARN Import skipped"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Checksum verification failed",
+      "evidence_ids": [
+        "L2",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "explanation": "The file exists but fails integrity verification."
+    }
+  },
+  {
+    "id": "TEST-002",
+    "title": "Control total variance",
+    "category": "migration",
+    "difficulty": "clear",
+    "options": [
+      "File sharing unavailable",
+      "Insufficient evidence",
+      "Duplicate target records",
+      "Skipped source records"
+    ],
+    "ground_truth": "Duplicate target records",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "07:10 INFO Source count 60000; distinct IDs 60000"
+      },
+      {
+        "id": "L2",
+        "text": "07:12 INFO Target count 60003; distinct IDs 60000"
+      },
+      {
+        "id": "L3",
+        "text": "07:13 WARN Three replayed input IDs inserted twice"
+      },
+      {
+        "id": "L4",
+        "text": "07:14 INFO Source and target read checks PASS"
+      },
+      {
+        "id": "L5",
+        "text": "07:15 ERROR Target overcount: 3"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Duplicate target records",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L5"
+      ],
+      "explanation": "The extra target rows match the replayed duplicates."
+    }
+  },
+  {
+    "id": "TEST-003",
+    "title": "Inbound reconciliation failure",
+    "category": "files",
+    "difficulty": "distractor",
+    "options": [
+      "Missing input file",
+      "Insufficient evidence",
+      "Database outage",
+      "Duplicate file ingestion"
+    ],
+    "ground_truth": "Duplicate file ingestion",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "05:00 WARN Yesterday inbound feed arrived late"
+      },
+      {
+        "id": "L2",
+        "text": "05:01 INFO Today's input ready: FEED_051"
+      },
+      {
+        "id": "L3",
+        "text": "05:02 INFO Database connection PASS"
+      },
+      {
+        "id": "L4",
+        "text": "05:03 WARN File FEED_051 processed at 05:02 and again at 05:03"
+      },
+      {
+        "id": "L5",
+        "text": "05:04 ERROR Duplicate transaction IDs from both runs"
+      },
+      {
+        "id": "L6",
+        "text": "05:06 INFO Database commit completed"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Duplicate file ingestion",
+      "evidence_ids": [
+        "L2",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Repeated ingestion of the same available file caused duplicate IDs."
+    }
+  },
+  {
+    "id": "TEST-004",
+    "title": "Nightly run delayed",
+    "category": "scheduler",
+    "difficulty": "clear",
+    "options": [
+      "Predecessor job failed",
+      "Insufficient evidence",
+      "Scheduler unavailable",
+      "Input file absent"
+    ],
+    "ground_truth": "Predecessor job failed",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "22:10 INFO Scheduler heartbeat healthy"
+      },
+      {
+        "id": "L2",
+        "text": "22:11 INFO Required input file present"
+      },
+      {
+        "id": "L3",
+        "text": "22:14 ERROR JOB_P reconciliation exited 12"
+      },
+      {
+        "id": "L4",
+        "text": "22:14 INFO JOB_Q dependency requires JOB_P exit 0"
+      },
+      {
+        "id": "L5",
+        "text": "22:16 WARN JOB_Q queued on unmet dependency"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Predecessor job failed",
+      "evidence_ids": [
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The predecessor exited unsuccessfully, blocking the configured dependency."
+    }
+  },
+  {
+    "id": "TEST-005",
+    "title": "Reconciliation mismatch",
+    "category": "migration",
+    "difficulty": "clear",
+    "options": [
+      "Duplicate source transactions",
+      "Gateway outage",
+      "Insufficient evidence",
+      "Skipped migration records"
+    ],
+    "ground_truth": "Skipped migration records",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "04:10 INFO Source count 80000"
+      },
+      {
+        "id": "L2",
+        "text": "04:12 INFO Target count 79975"
+      },
+      {
+        "id": "L3",
+        "text": "04:13 WARN Import skipped 25 rows due to invalid mapping"
+      },
+      {
+        "id": "L4",
+        "text": "04:14 INFO Gateway status PASS"
+      },
+      {
+        "id": "L5",
+        "text": "04:15 ERROR Counts differ by 25"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Skipped migration records",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L5"
+      ],
+      "explanation": "The missing 25 records match the skipped row count."
+    }
+  },
+  {
+    "id": "TEST-006",
+    "title": "Balance reconstruction mismatch",
+    "category": "migration",
+    "difficulty": "distractor",
+    "options": [
+      "Stale target snapshot",
+      "Insufficient evidence",
+      "Incorrect amount conversion",
+      "Skipped records"
+    ],
+    "ground_truth": "Stale target snapshot",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "09:00 INFO Migration complete at snapshot 144"
+      },
+      {
+        "id": "L2",
+        "text": "09:01 INFO Source comparison uses snapshot 144"
+      },
+      {
+        "id": "L3",
+        "text": "09:02 WARN Target validator connected to snapshot 139"
+      },
+      {
+        "id": "L4",
+        "text": "09:03 ERROR Target comparison sees 40 fewer rows"
+      },
+      {
+        "id": "L5",
+        "text": "09:04 INFO Direct target check at snapshot 144 shows equal counts"
+      },
+      {
+        "id": "L6",
+        "text": "09:05 INFO Amount totals match on snapshot 144"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Stale target snapshot",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L5",
+        "L6"
+      ],
+      "explanation": "The apparent mismatch disappears when both sides use the same snapshot."
+    }
+  },
+  {
+    "id": "TEST-007",
+    "title": "Batch queue buildup",
+    "category": "scheduler",
+    "difficulty": "distractor",
+    "options": [
+      "Gateway unreachable",
+      "Predecessor job failed",
+      "Scheduler concurrency limit",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Scheduler concurrency limit",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "21:00 WARN Gateway heartbeat previously failed; recovered 20:58"
+      },
+      {
+        "id": "L2",
+        "text": "21:01 INFO Predecessor jobs exit 0"
+      },
+      {
+        "id": "L3",
+        "text": "21:02 INFO Scheduler maximum concurrent jobs = 4"
+      },
+      {
+        "id": "L4",
+        "text": "21:03 INFO All four workers busy"
+      },
+      {
+        "id": "L5",
+        "text": "21:04 WARN Queued JOB_Z blocked: no worker slot"
+      },
+      {
+        "id": "L6",
+        "text": "21:06 INFO Gateway heartbeat PASS"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Scheduler concurrency limit",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Dependencies have succeeded, but the scheduler's worker limit is reached."
+    }
+  },
+  {
+    "id": "TEST-008",
+    "title": "Safekeeping export delayed",
+    "category": "database",
+    "difficulty": "distractor",
+    "options": [
+      "Database statement timeout",
+      "Payment gateway timeout",
+      "Storage exhausted",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Database statement timeout",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "12:00 WARN Gateway response latency above threshold in unrelated service"
+      },
+      {
+        "id": "L2",
+        "text": "12:01 INFO Report volume 50% free"
+      },
+      {
+        "id": "L3",
+        "text": "12:02 INFO Database login and test query PASS"
+      },
+      {
+        "id": "L4",
+        "text": "12:03 INFO Export query active for 300 seconds"
+      },
+      {
+        "id": "L5",
+        "text": "12:04 ERROR Statement exceeded 300-second query timeout"
+      },
+      {
+        "id": "L6",
+        "text": "12:05 WARN Report writer never started"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Database statement timeout",
+      "evidence_ids": [
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "explanation": "The export query timed out before the report writer ran."
+    }
+  },
+  {
+    "id": "TEST-009",
+    "title": "Reconciliation workflow reports failure",
+    "category": "scheduler",
+    "difficulty": "distractor",
+    "options": [
+      "Insufficient evidence",
+      "Unexpected scheduler exit-code mapping",
+      "Database unavailable",
+      "Actual reconciliation mismatch"
+    ],
+    "ground_truth": "Unexpected scheduler exit-code mapping",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "23:00 INFO Database checks PASS"
+      },
+      {
+        "id": "L2",
+        "text": "23:01 INFO Reconciliation totals match"
+      },
+      {
+        "id": "L3",
+        "text": "23:02 INFO Application exit 4 documented as completed with warnings"
+      },
+      {
+        "id": "L4",
+        "text": "23:03 ERROR Scheduler marks any nonzero exit as failed"
+      },
+      {
+        "id": "L5",
+        "text": "23:04 WARN Downstream job blocked"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Unexpected scheduler exit-code mapping",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The application completed with warnings, but the scheduler treats its exit code as a failure."
+    }
+  },
+  {
+    "id": "TEST-010",
+    "title": "Transaction response late",
+    "category": "gateway",
+    "difficulty": "clear",
+    "options": [
+      "Insufficient evidence",
+      "Gateway connection timeout",
+      "Input file malformed",
+      "Database authentication failure"
+    ],
+    "ground_truth": "Gateway connection timeout",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "14:20 INFO Database check PASS"
+      },
+      {
+        "id": "L2",
+        "text": "14:21 INFO Request accepted and queued for gateway"
+      },
+      {
+        "id": "L3",
+        "text": "14:22 WARN Gateway heartbeat no response"
+      },
+      {
+        "id": "L4",
+        "text": "14:23 ERROR Gateway TCP connect timed out after retries"
+      },
+      {
+        "id": "L5",
+        "text": "14:24 WARN Response deadline exceeded"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Gateway connection timeout",
+      "evidence_ids": [
+        "L3",
+        "L4"
+      ],
+      "explanation": "Both heartbeat and connection attempts to the gateway failed."
+    }
+  },
+  {
+    "id": "TEST-011",
+    "title": "Daily file workflow waiting",
+    "category": "files",
+    "difficulty": "clear",
+    "options": [
+      "Insufficient evidence",
+      "Scheduler malfunction",
+      "Expected input file missing",
+      "Database unavailable"
+    ],
+    "ground_truth": "Expected input file missing",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "02:00 INFO Scheduler issued run request"
+      },
+      {
+        "id": "L2",
+        "text": "02:01 INFO Database connectivity PASS"
+      },
+      {
+        "id": "L3",
+        "text": "02:02 INFO Inbound directory scan returned 0 matching files"
+      },
+      {
+        "id": "L4",
+        "text": "02:05 WARN Expected daily input not received"
+      },
+      {
+        "id": "L5",
+        "text": "02:07 INFO Consumer remains ready"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Expected input file missing",
+      "evidence_ids": [
+        "L3",
+        "L4"
+      ],
+      "explanation": "The expected input is absent while the scheduler and database are operational."
+    }
+  },
+  {
+    "id": "TEST-012",
+    "title": "Output unavailable",
+    "category": "storage",
+    "difficulty": "ambiguous",
+    "options": [
+      "File permission error",
+      "Insufficient evidence",
+      "Database extract failure",
+      "Output volume exhausted"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "07:00 INFO Export requested"
+      },
+      {
+        "id": "L2",
+        "text": "07:01 ERROR Output writer returned generic failure"
+      },
+      {
+        "id": "L3",
+        "text": "07:02 WARN Report output absent"
+      },
+      {
+        "id": "L4",
+        "text": "07:03 WARN Filesystem capacity probe did not run"
+      },
+      {
+        "id": "L5",
+        "text": "07:04 WARN File permissions were not checked"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The generic write failure may reflect capacity or permissions; neither diagnostic check ran."
+    }
+  },
+  {
+    "id": "TEST-013",
+    "title": "Reference refresh failed",
+    "category": "database",
+    "difficulty": "clear",
+    "options": [
+      "Output volume exhausted",
+      "Database lock contention",
+      "Insufficient evidence",
+      "Database authentication rejected"
+    ],
+    "ground_truth": "Database authentication rejected",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "16:05 INFO Filesystem check PASS"
+      },
+      {
+        "id": "L2",
+        "text": "16:06 INFO Database host reachable"
+      },
+      {
+        "id": "L3",
+        "text": "16:07 ERROR Database login rejected: invalid credentials"
+      },
+      {
+        "id": "L4",
+        "text": "16:08 INFO No query session created"
+      },
+      {
+        "id": "L5",
+        "text": "16:09 WARN Refresh stopped"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Database authentication rejected",
+      "evidence_ids": [
+        "L3",
+        "L4"
+      ],
+      "explanation": "Login rejection occurred before a database session could be created."
+    }
+  },
+  {
+    "id": "TEST-014",
+    "title": "Inbound job awaiting data",
+    "category": "files",
+    "difficulty": "ambiguous",
+    "options": [
+      "Input file rejected by parser",
+      "Scheduler did not dispatch job",
+      "Input file missing",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "05:00 INFO File workflow requested"
+      },
+      {
+        "id": "L2",
+        "text": "05:05 WARN No processed record available"
+      },
+      {
+        "id": "L3",
+        "text": "05:06 INFO Inbound watcher log not collected"
+      },
+      {
+        "id": "L4",
+        "text": "05:07 INFO Parser log unavailable"
+      },
+      {
+        "id": "L5",
+        "text": "05:08 WARN Job still waiting"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The processed-record result cannot reveal whether the file arrived or was rejected."
+    }
+  },
+  {
+    "id": "TEST-015",
+    "title": "Missing settlement acknowledgement",
+    "category": "gateway",
+    "difficulty": "distractor",
+    "options": [
+      "Insufficient evidence",
+      "Acknowledgement processing error",
+      "Outbound gateway unreachable",
+      "Settlement job failed"
+    ],
+    "ground_truth": "Acknowledgement processing error",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "11:00 WARN Prior gateway heartbeat intermittent"
+      },
+      {
+        "id": "L2",
+        "text": "11:01 INFO Settlement batch completed exit 0"
+      },
+      {
+        "id": "L3",
+        "text": "11:02 INFO Outbound gateway accepted message ID 914"
+      },
+      {
+        "id": "L4",
+        "text": "11:03 INFO Acknowledgement received for ID 914"
+      },
+      {
+        "id": "L5",
+        "text": "11:04 ERROR ACK consumer rejected unexpected status code"
+      },
+      {
+        "id": "L6",
+        "text": "11:05 WARN Message remains unconfirmed internally"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Acknowledgement processing error",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The acknowledgement arrived, but the consumer rejected it."
+    }
+  },
+  {
+    "id": "TEST-016",
+    "title": "Inconsistent processing status",
+    "category": "scheduler",
+    "difficulty": "ambiguous",
+    "options": [
+      "Incorrect exit-code mapping",
+      "Scheduler execution timeout",
+      "Insufficient evidence",
+      "Application processing failure"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "18:00 INFO Batch job started"
+      },
+      {
+        "id": "L2",
+        "text": "18:04 ERROR Orchestrator reports failure code 8"
+      },
+      {
+        "id": "L3",
+        "text": "18:05 WARN Application completion log not collected"
+      },
+      {
+        "id": "L4",
+        "text": "18:06 INFO Exit-code mapping version unknown"
+      },
+      {
+        "id": "L5",
+        "text": "18:07 WARN Downstream execution paused"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Without application status and the active mapping, the failure code is inconclusive."
+    }
+  },
+  {
+    "id": "TEST-017",
+    "title": "Archive stage stopped",
+    "category": "storage",
+    "difficulty": "clear",
+    "options": [
+      "Database unreachable",
+      "Write permission denied",
+      "Disk capacity exhausted",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Write permission denied",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "03:00 INFO Archive volume 72% free"
+      },
+      {
+        "id": "L2",
+        "text": "03:01 INFO Database check PASS"
+      },
+      {
+        "id": "L3",
+        "text": "03:02 ERROR Write to archive directory denied (EACCES)"
+      },
+      {
+        "id": "L4",
+        "text": "03:03 INFO Archive mount accessible read-only to service account"
+      },
+      {
+        "id": "L5",
+        "text": "03:04 WARN Archive file absent"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Write permission denied",
+      "evidence_ids": [
+        "L3",
+        "L4"
+      ],
+      "explanation": "The service account cannot write even though sufficient space exists."
+    }
+  },
+  {
+    "id": "TEST-018",
+    "title": "Posting maintenance delayed",
+    "category": "database",
+    "difficulty": "distractor",
+    "options": [
+      "File missing",
+      "Database server unreachable",
+      "Insufficient evidence",
+      "Database connection pool exhausted"
+    ],
+    "ground_truth": "Database connection pool exhausted",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "19:00 WARN Prior connection failure recovered"
+      },
+      {
+        "id": "L2",
+        "text": "19:01 INFO Database network health PASS"
+      },
+      {
+        "id": "L3",
+        "text": "19:02 INFO Input file is present"
+      },
+      {
+        "id": "L4",
+        "text": "19:03 INFO Pool active=80 max=80; idle=0"
+      },
+      {
+        "id": "L5",
+        "text": "19:04 ERROR No pooled connection available within 30 seconds"
+      },
+      {
+        "id": "L6",
+        "text": "19:05 INFO DB server accepts independent diagnostic connection"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Database connection pool exhausted",
+      "evidence_ids": [
+        "L2",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "explanation": "Pool saturation prevents the application from obtaining a connection while the database remains reachable."
+    }
+  },
+  {
+    "id": "TEST-019",
+    "title": "Morning file transfer failed",
+    "category": "gateway",
+    "difficulty": "distractor",
+    "options": [
+      "Output storage full",
+      "Insufficient evidence",
+      "TLS certificate validation failure",
+      "Remote gateway unreachable"
+    ],
+    "ground_truth": "TLS certificate validation failure",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "06:00 WARN Prior network retry failed"
+      },
+      {
+        "id": "L2",
+        "text": "06:01 INFO Outbound file created; volume 65% free"
+      },
+      {
+        "id": "L3",
+        "text": "06:02 INFO Remote host TCP connection established"
+      },
+      {
+        "id": "L4",
+        "text": "06:03 ERROR TLS handshake aborted: peer certificate expired"
+      },
+      {
+        "id": "L5",
+        "text": "06:04 WARN Transfer not started"
+      },
+      {
+        "id": "L6",
+        "text": "06:05 INFO Network health PASS"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "TLS certificate validation failure",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The remote host is reachable but the secure session cannot be established."
+    }
+  },
+  {
+    "id": "TEST-020",
+    "title": "Export copy interrupted",
+    "category": "storage",
+    "difficulty": "distractor",
+    "options": [
+      "Filesystem capacity exhausted",
+      "Filesystem mount became read-only",
+      "Insufficient evidence",
+      "Database query failed"
+    ],
+    "ground_truth": "Filesystem mount became read-only",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "04:00 INFO Database extract completed"
+      },
+      {
+        "id": "L2",
+        "text": "04:01 WARN Destination volume 90% used"
+      },
+      {
+        "id": "L3",
+        "text": "04:02 INFO Destination free space 10 GB; export 100 MB"
+      },
+      {
+        "id": "L4",
+        "text": "04:03 ERROR Mount transitioned to read-only after I/O warning"
+      },
+      {
+        "id": "L5",
+        "text": "04:04 ERROR Copy rejected: read-only filesystem"
+      },
+      {
+        "id": "L6",
+        "text": "04:06 WARN Archive incomplete"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Filesystem mount became read-only",
+      "evidence_ids": [
+        "L1",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The destination has enough space but has become read-only."
+    }
+  },
+  {
+    "id": "TEST-021",
+    "title": "Overnight output absent",
+    "category": "storage",
+    "difficulty": "distractor",
+    "options": [
+      "File permission error",
+      "Output volume exhausted",
+      "Insufficient evidence",
+      "Predecessor job failed"
+    ],
+    "ground_truth": "File permission error",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "01:00 WARN Temp volume 98% used"
+      },
+      {
+        "id": "L2",
+        "text": "01:01 INFO Report volume 61% free"
+      },
+      {
+        "id": "L3",
+        "text": "01:02 INFO Predecessor job completed exit 0"
+      },
+      {
+        "id": "L4",
+        "text": "01:03 ERROR Report writer access denied on REPORT_VOL"
+      },
+      {
+        "id": "L5",
+        "text": "01:04 INFO Temp files cleaned successfully"
+      },
+      {
+        "id": "L6",
+        "text": "01:05 WARN Report output absent"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "File permission error",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The report volume has space but its write is denied; temp volume utilization is a distractor."
+    }
+  },
+  {
+    "id": "TEST-022",
+    "title": "Posting processing slow",
+    "category": "database",
+    "difficulty": "ambiguous",
+    "options": [
+      "Connection pool exhausted",
+      "Database lock contention",
+      "Insufficient evidence",
+      "Database server unreachable"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "13:00 WARN Posting latency above threshold"
+      },
+      {
+        "id": "L2",
+        "text": "13:01 INFO Application emitted generic DB timeout"
+      },
+      {
+        "id": "L3",
+        "text": "13:02 WARN Database session diagnostics unavailable"
+      },
+      {
+        "id": "L4",
+        "text": "13:03 WARN Application pool counters missing"
+      },
+      {
+        "id": "L5",
+        "text": "13:04 INFO Request queued for retry"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "A generic database timeout cannot distinguish a lock wait from application pool exhaustion."
+    }
+  },
+  {
+    "id": "TEST-023",
+    "title": "Processing step exits",
+    "category": "files",
+    "difficulty": "clear",
+    "options": [
+      "Gateway timeout",
+      "Invalid file format",
+      "Storage exhausted",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Invalid file format",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "08:00 INFO Inbound file received"
+      },
+      {
+        "id": "L2",
+        "text": "08:01 INFO Output volume 64% free"
+      },
+      {
+        "id": "L3",
+        "text": "08:02 ERROR CSV schema expects 12 columns; row 81 contains 9"
+      },
+      {
+        "id": "L4",
+        "text": "08:03 INFO Gateway status PASS"
+      },
+      {
+        "id": "L5",
+        "text": "08:04 ERROR Parser aborted"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Invalid file format",
+      "evidence_ids": [
+        "L3",
+        "L5"
+      ],
+      "explanation": "A schema violation caused the parser to abort."
+    }
+  },
+  {
+    "id": "TEST-024",
+    "title": "Post-copy verification differs",
+    "category": "migration",
+    "difficulty": "ambiguous",
+    "options": [
+      "Skipped migration records",
+      "Duplicate source records",
+      "Stale target snapshot",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "02:00 INFO Source count 21000"
+      },
+      {
+        "id": "L2",
+        "text": "02:01 INFO Target validator count 20980"
+      },
+      {
+        "id": "L3",
+        "text": "02:02 WARN Target snapshot identifier missing"
+      },
+      {
+        "id": "L4",
+        "text": "02:03 WARN Migration skip report not retained"
+      },
+      {
+        "id": "L5",
+        "text": "02:04 ERROR Reconciliation count difference: 20"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Without aligned snapshots or skip logs, the 20-row difference has multiple explanations."
+    }
+  },
+  {
+    "id": "TEST-025",
+    "title": "Delayed archive confirmation",
+    "category": "storage",
+    "difficulty": "ambiguous",
+    "options": [
+      "Insufficient evidence",
+      "Filesystem write permissions denied",
+      "Destination mount unavailable",
+      "Output volume exhausted"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "04:00 INFO Archive job submitted"
+      },
+      {
+        "id": "L2",
+        "text": "04:03 WARN Completion marker absent"
+      },
+      {
+        "id": "L3",
+        "text": "04:04 WARN Destination write error summary unavailable"
+      },
+      {
+        "id": "L4",
+        "text": "04:05 INFO Last known free space yesterday: 30 GB"
+      },
+      {
+        "id": "L5",
+        "text": "04:06 WARN Current mount attributes not collected"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Old capacity information and missing current write diagnostics cannot determine the cause."
+    }
+  },
+  {
+    "id": "TEST-026",
+    "title": "Nightly run has no completion",
+    "category": "scheduler",
+    "difficulty": "ambiguous",
+    "options": [
+      "Scheduler service unavailable",
+      "Predecessor job failed",
+      "Insufficient evidence",
+      "Expected input file missing"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "00:00 INFO Execution window started"
+      },
+      {
+        "id": "L2",
+        "text": "00:05 WARN Expected job completion not observed"
+      },
+      {
+        "id": "L3",
+        "text": "00:06 WARN Scheduler health data missing"
+      },
+      {
+        "id": "L4",
+        "text": "00:07 WARN No predecessor execution status available"
+      },
+      {
+        "id": "L5",
+        "text": "00:08 INFO Monitoring report generated"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The observations show delay but lack scheduler and dependency evidence."
+    }
+  },
+  {
+    "id": "TEST-027",
+    "title": "Post-migration check failed",
+    "category": "migration",
+    "difficulty": "distractor",
+    "options": [
+      "Missing migration rows",
+      "Transformation rule mismatch",
+      "Database connectivity loss",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Transformation rule mismatch",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "08:00 INFO Source count 2000; target count 2000"
+      },
+      {
+        "id": "L2",
+        "text": "08:01 WARN Historical migration report contained skipped rows"
+      },
+      {
+        "id": "L3",
+        "text": "08:02 INFO Current migration skipped rows = 0"
+      },
+      {
+        "id": "L4",
+        "text": "08:03 INFO Both database checks PASS"
+      },
+      {
+        "id": "L5",
+        "text": "08:04 ERROR Amount mismatches on 87 rows; source cents converted as whole units"
+      },
+      {
+        "id": "L6",
+        "text": "08:05 INFO Reconciliation ID count equal"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L3",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Transformation rule mismatch",
+      "evidence_ids": [
+        "L1",
+        "L3",
+        "L5",
+        "L6"
+      ],
+      "explanation": "Equal counts with a specific unit conversion error indicate a transformation mismatch."
+    }
+  },
+  {
+    "id": "TEST-028",
+    "title": "External response missing",
+    "category": "gateway",
+    "difficulty": "ambiguous",
+    "options": [
+      "Insufficient evidence",
+      "TLS certificate validation failure",
+      "Acknowledgement consumer failed",
+      "Remote gateway unreachable"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "17:00 INFO Message prepared for transfer"
+      },
+      {
+        "id": "L2",
+        "text": "17:01 WARN No confirmation received"
+      },
+      {
+        "id": "L3",
+        "text": "17:02 WARN Outbound transmission receipt unavailable"
+      },
+      {
+        "id": "L4",
+        "text": "17:03 WARN Acknowledgement consumer log missing"
+      },
+      {
+        "id": "L5",
+        "text": "17:04 INFO Retry queued"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The missing confirmation alone does not distinguish send failure from acknowledgement handling failure."
+    }
+  },
+  {
+    "id": "TEST-029",
+    "title": "Posting request delayed",
+    "category": "database",
+    "difficulty": "clear",
+    "options": [
+      "Payment gateway offline",
+      "Insufficient evidence",
+      "Database lock contention",
+      "Disk capacity exhausted"
+    ],
+    "ground_truth": "Database lock contention",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "10:00 INFO Gateway heartbeat PASS"
+      },
+      {
+        "id": "L2",
+        "text": "10:01 INFO Data volume 42% used"
+      },
+      {
+        "id": "L3",
+        "text": "10:02 WARN Update session 17 blocked by transaction 52"
+      },
+      {
+        "id": "L4",
+        "text": "10:03 ERROR Database lock wait timeout"
+      },
+      {
+        "id": "L5",
+        "text": "10:04 WARN Posting retry deferred"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Database lock contention",
+      "evidence_ids": [
+        "L3",
+        "L4"
+      ],
+      "explanation": "The blocked update and lock wait timeout indicate lock contention."
+    }
+  },
+  {
+    "id": "TEST-030",
+    "title": "Report delivery stalled",
+    "category": "storage",
+    "difficulty": "clear",
+    "options": [
+      "Insufficient evidence",
+      "Database read error",
+      "Output volume exhausted",
+      "SMTP relay outage"
+    ],
+    "ground_truth": "Output volume exhausted",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "06:10 INFO Database extract completed: 4800 rows"
+      },
+      {
+        "id": "L2",
+        "text": "06:11 WARN REPORT_VOL free space 0 MB"
+      },
+      {
+        "id": "L3",
+        "text": "06:11 ERROR Write report.tmp failed: ENOSPC"
+      },
+      {
+        "id": "L4",
+        "text": "06:12 INFO Mail relay connectivity PASS"
+      },
+      {
+        "id": "L5",
+        "text": "06:13 WARN Delivery skipped: report file absent"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3"
+    ],
+    "mock_recommendation": {
+      "cause": "Output volume exhausted",
+      "evidence_ids": [
+        "L2",
+        "L3"
+      ],
+      "explanation": "No free storage and explicit write error explain missing output."
+    }
+  }
+]
