@@ -1,0 +1,630 @@
+[
+  {
+    "id": "FINAL-001",
+    "title": "Import remains queued",
+    "category": "files",
+    "difficulty": "diagnosable",
+    "options": [
+      "Filename pattern mismatch",
+      "Insufficient evidence",
+      "Parser rejected file contents",
+      "Inbound file absent"
+    ],
+    "ground_truth": "Filename pattern mismatch",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "02:00 INFO Inbound object received: PAYMENT_1219.dat"
+      },
+      {
+        "id": "L2",
+        "text": "02:01 INFO Expected naming rule: PAYMENTS_YYYYMMDD.dat"
+      },
+      {
+        "id": "L3",
+        "text": "02:02 WARN Watcher ignored object: filename does not match configured rule"
+      },
+      {
+        "id": "L4",
+        "text": "02:03 INFO No import job dispatched for object"
+      },
+      {
+        "id": "L5",
+        "text": "02:04 WARN Parser diagnostic trace unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Filename pattern mismatch",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The file arrived but the naming rule prevented dispatch; it never reached the parser."
+    }
+  },
+  {
+    "id": "FINAL-002",
+    "title": "Attribute comparison failed",
+    "category": "migration",
+    "difficulty": "diagnosable",
+    "options": [
+      "Target field truncation",
+      "Skipped migration rows",
+      "Insufficient evidence",
+      "Duplicate target records"
+    ],
+    "ground_truth": "Target field truncation",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "05:00 INFO Source and target row counts both 12000"
+      },
+      {
+        "id": "L2",
+        "text": "05:01 INFO Distinct record IDs match"
+      },
+      {
+        "id": "L3",
+        "text": "05:02 WARN Target column max length=12; source input length=18"
+      },
+      {
+        "id": "L4",
+        "text": "05:03 ERROR Import warning: value truncated to target column width"
+      },
+      {
+        "id": "L5",
+        "text": "05:04 ERROR Validation detects shortened values"
+      },
+      {
+        "id": "L6",
+        "text": "05:05 WARN Historical mapping report unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Target field truncation",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "Counts and IDs match; explicit truncation explains altered field values."
+    }
+  },
+  {
+    "id": "FINAL-003",
+    "title": "Validation count inconsistent",
+    "category": "migration",
+    "difficulty": "ambiguous",
+    "options": [
+      "Duplicate source records",
+      "Insufficient evidence",
+      "Skipped target records",
+      "Comparison snapshot mismatch"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "22:00 INFO Source validation count 5550"
+      },
+      {
+        "id": "L2",
+        "text": "22:01 INFO Target validation count 5520"
+      },
+      {
+        "id": "L3",
+        "text": "22:02 WARN No matching snapshot identifiers retained"
+      },
+      {
+        "id": "L4",
+        "text": "22:03 WARN Migration skip report unavailable"
+      },
+      {
+        "id": "L5",
+        "text": "22:04 WARN Source ID uniqueness check not performed"
+      },
+      {
+        "id": "L6",
+        "text": "22:05 ERROR Count difference 30"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "explanation": "A count discrepancy without matched snapshots, uniqueness checks, or migration skip records cannot establish a specific cause."
+    }
+  },
+  {
+    "id": "FINAL-004",
+    "title": "Processing state remains running",
+    "category": "scheduler",
+    "difficulty": "ambiguous",
+    "options": [
+      "Application worker crashed",
+      "Insufficient evidence",
+      "Application deadlock",
+      "Job waiting for upstream input"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "01:00 INFO Scheduler marked job STARTED"
+      },
+      {
+        "id": "L2",
+        "text": "01:30 WARN No recent progress update"
+      },
+      {
+        "id": "L3",
+        "text": "01:31 INFO Scheduler status remains RUNNING"
+      },
+      {
+        "id": "L4",
+        "text": "01:32 WARN Worker process status not collected"
+      },
+      {
+        "id": "L5",
+        "text": "01:33 WARN Dependency monitor and thread diagnostics unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "An unchanged running status and missing diagnostics cannot identify the cause of no progress."
+    }
+  },
+  {
+    "id": "FINAL-005",
+    "title": "File workflow produces no output",
+    "category": "files",
+    "difficulty": "ambiguous",
+    "options": [
+      "File encoding rejected",
+      "Input file absent",
+      "Insufficient evidence",
+      "Checksum mismatch"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "08:00 INFO File processing window opened"
+      },
+      {
+        "id": "L2",
+        "text": "08:05 WARN No output records produced"
+      },
+      {
+        "id": "L3",
+        "text": "08:06 WARN Inbound object receipt log not retained"
+      },
+      {
+        "id": "L4",
+        "text": "08:07 WARN Parser output and integrity check not collected"
+      },
+      {
+        "id": "L5",
+        "text": "08:08 INFO Workflow status indeterminate"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The missing output does not distinguish absent input, encoding failure, or corrupt input."
+    }
+  },
+  {
+    "id": "FINAL-006",
+    "title": "Account update not completed",
+    "category": "database",
+    "difficulty": "ambiguous",
+    "options": [
+      "Insufficient evidence",
+      "Database authentication rejected",
+      "Schema constraint violation",
+      "Database lock contention"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "14:00 INFO Update request submitted"
+      },
+      {
+        "id": "L2",
+        "text": "14:01 ERROR Update retry limit reached"
+      },
+      {
+        "id": "L3",
+        "text": "14:02 WARN Database error code not retained"
+      },
+      {
+        "id": "L4",
+        "text": "14:03 WARN Connection and lock diagnostics unavailable"
+      },
+      {
+        "id": "L5",
+        "text": "14:04 WARN Constraint-validation output not collected"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "There is only a generic retry failure; the diagnostic information needed to distinguish these causes is unavailable."
+    }
+  },
+  {
+    "id": "FINAL-007",
+    "title": "Posting operation rejected",
+    "category": "database",
+    "difficulty": "diagnosable",
+    "options": [
+      "Invalid login credentials",
+      "Database session is read-only",
+      "Database lock timeout",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Database session is read-only",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "09:00 INFO Application DB login successful"
+      },
+      {
+        "id": "L2",
+        "text": "09:01 INFO Session transaction_read_only=on"
+      },
+      {
+        "id": "L3",
+        "text": "09:02 ERROR UPDATE rejected: cannot execute UPDATE in read-only transaction"
+      },
+      {
+        "id": "L4",
+        "text": "09:03 WARN Posting retry postponed"
+      },
+      {
+        "id": "L5",
+        "text": "09:04 WARN Lock wait statistics not collected"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "mock_recommendation": {
+      "cause": "Database session is read-only",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "explanation": "The successful login and read-only transaction error distinguish the cause from a lock or credential problem."
+    }
+  },
+  {
+    "id": "FINAL-008",
+    "title": "Archive export unavailable",
+    "category": "storage",
+    "difficulty": "diagnosable",
+    "options": [
+      "Write permission denied",
+      "Insufficient evidence",
+      "User storage quota exceeded",
+      "Output filesystem full"
+    ],
+    "ground_truth": "User storage quota exceeded",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "03:20 INFO Archive destination filesystem free=45 GB"
+      },
+      {
+        "id": "L2",
+        "text": "03:21 INFO Archive service account write test PASS"
+      },
+      {
+        "id": "L3",
+        "text": "03:22 ERROR Archive writer failed: EDQUOT (account quota exceeded)"
+      },
+      {
+        "id": "L4",
+        "text": "03:23 WARN Archive completion marker absent"
+      },
+      {
+        "id": "L5",
+        "text": "03:24 WARN External mail relay metrics not collected"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "mock_recommendation": {
+      "cause": "User storage quota exceeded",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "explanation": "The explicit quota error identifies the immediate cause despite free filesystem capacity."
+    }
+  },
+  {
+    "id": "FINAL-009",
+    "title": "Next processing window delayed",
+    "category": "scheduler",
+    "difficulty": "diagnosable",
+    "options": [
+      "Insufficient evidence",
+      "Predecessor job failure",
+      "Scheduler service stopped",
+      "Calendar constraint blocks schedule"
+    ],
+    "ground_truth": "Calendar constraint blocks schedule",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "06:00 INFO Scheduler heartbeat healthy"
+      },
+      {
+        "id": "L2",
+        "text": "06:01 INFO Required predecessor completed successfully"
+      },
+      {
+        "id": "L3",
+        "text": "06:02 INFO Current date designated closed in configured settlement calendar"
+      },
+      {
+        "id": "L4",
+        "text": "06:03 WARN Scheduled run deferred by calendar restriction"
+      },
+      {
+        "id": "L5",
+        "text": "06:04 WARN Database lock diagnostics unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Calendar constraint blocks schedule",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "The scheduler explicitly deferred the run due to the configured calendar, not a failed dependency."
+    }
+  },
+  {
+    "id": "FINAL-010",
+    "title": "External posting requests delayed",
+    "category": "gateway",
+    "difficulty": "diagnosable",
+    "options": [
+      "Remote rate limit reached",
+      "Remote service unreachable",
+      "TLS certificate rejected",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Remote rate limit reached",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "12:00 INFO Network connection established to gateway"
+      },
+      {
+        "id": "L2",
+        "text": "12:01 INFO Request sent over secure connection"
+      },
+      {
+        "id": "L3",
+        "text": "12:02 ERROR Gateway returned HTTP 429; Retry-After: 60"
+      },
+      {
+        "id": "L4",
+        "text": "12:03 WARN New requests delayed by retry policy"
+      },
+      {
+        "id": "L5",
+        "text": "12:04 WARN Certificate expiry monitoring unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "mock_recommendation": {
+      "cause": "Remote rate limit reached",
+      "evidence_ids": [
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ],
+      "explanation": "A valid 429 response and retry policy indicate a rate limit, not a failed connection."
+    }
+  },
+  {
+    "id": "FINAL-011",
+    "title": "File generation interrupted",
+    "category": "storage",
+    "difficulty": "ambiguous",
+    "options": [
+      "Insufficient evidence",
+      "Write permission denied",
+      "Storage device failure",
+      "Account quota exceeded"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "04:00 INFO Output generation requested"
+      },
+      {
+        "id": "L2",
+        "text": "04:02 ERROR Output writer returned generic I/O failure"
+      },
+      {
+        "id": "L3",
+        "text": "04:03 WARN Output exists only partially"
+      },
+      {
+        "id": "L4",
+        "text": "04:04 WARN Per-account quota statistics not collected"
+      },
+      {
+        "id": "L5",
+        "text": "04:05 WARN Filesystem and device diagnostics unavailable"
+      },
+      {
+        "id": "L6",
+        "text": "04:06 INFO Service account permissions not verified"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5",
+      "L6"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ],
+      "explanation": "The generic error indicates a write problem without differentiating quota, permission, and device issues."
+    }
+  },
+  {
+    "id": "FINAL-012",
+    "title": "Request returned gateway error",
+    "category": "gateway",
+    "difficulty": "ambiguous",
+    "options": [
+      "Upstream DNS resolution failed",
+      "Proxy routing misconfigured",
+      "Upstream service overloaded",
+      "Insufficient evidence"
+    ],
+    "ground_truth": "Insufficient evidence",
+    "logs": [
+      {
+        "id": "L1",
+        "text": "11:10 INFO Application sent request to proxy"
+      },
+      {
+        "id": "L2",
+        "text": "11:11 ERROR Proxy returned HTTP 504"
+      },
+      {
+        "id": "L3",
+        "text": "11:12 WARN Upstream timing and route selection trace missing"
+      },
+      {
+        "id": "L4",
+        "text": "11:13 WARN DNS resolver status not collected"
+      },
+      {
+        "id": "L5",
+        "text": "11:14 WARN Upstream service resource metrics unavailable"
+      }
+    ],
+    "reference_evidence_ids": [
+      "L2",
+      "L3",
+      "L4",
+      "L5"
+    ],
+    "mock_recommendation": {
+      "cause": "Insufficient evidence",
+      "evidence_ids": [
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "explanation": "The gateway timeout does not establish which underlying upstream condition caused it."
+    }
+  }
+]
