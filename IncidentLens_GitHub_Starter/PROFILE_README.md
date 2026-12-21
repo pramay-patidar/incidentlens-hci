@@ -1,25 +1,17 @@
+
 # Hi, I'm Pramay Patidar
 
-I am a banking technology professional with 12+ years of experience in core banking
-and securities trading operations, technical leadership, and workflow automation.
+I am a banking technology professional with 12 years of experience in production support, incident management and automation.
 
-I am exploring human-computer interaction (HCI) and human-centered AI, particularly
-how intelligent tools can help technical professionals interpret complex information
-and make informed decisions.
+I am interested in human-computer interaction and how AI can help people make better decisions when working with complex systems.
 
-## Technical background
-- Python, SQL, Unix/Linux shell scripting
-- Operational monitoring, incident management and automated reporting
-- Data validation and workflow automation
+## My Project
 
-## Current learning project
-**IncidentLens** — a planned evidence-backed AI incident analysis assistant that
-uses synthetic system logs to study the interaction between human analysts and AI
-recommendations. The repository is private while I develop and evaluate it.
+[IncidentLens](https://github.com/pramay-patidar/incidentlens-hci/tree/main/IncidentLens_GitHub_Starter/incidentlens-hci) — An AI-assisted banking incident diagnosis tool developed using Python, Streamlit and Ollama.
 
-## Research interests
-Human-AI collaboration, explainable AI, operational information visualization, and
-the evaluation of interactive decision-support systems.
+## Interests
 
-This profile documents my learning and project work. I will share completed,
-tested artifacts and clearly distinguish results from proposed work.
+- Human-Computer Interaction
+- Human-AI Collaboration
+- Explainable AI
+- Automation and Decision Support
