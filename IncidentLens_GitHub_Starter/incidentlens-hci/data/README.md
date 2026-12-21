@@ -1,11 +1,35 @@
-# Data provenance
+# IncidentLens Dataset
 
-All six scenarios in incidents.json are fictional and generated specifically for
-the starter. No customer transaction, employer name, internal host, system export,
-or production log is represented. Each case contains a ground-truth cause,
-candidate causes, uniquely numbered log lines, and a fixed simulated recommendation.
+This project uses 48 synthetic banking production incidents
+inspired by common operational support scenarios.
 
-The ground-truth key is included for practice and tests. Do not expose it in the
-participant interface or provide it as an input to the real model. These examples
-are unvalidated teaching cases, not a benchmark. Review them with domain expertise,
-add varied difficulty and label evidence, and separate development from study cases.
+## Dataset Structure
+
+| File | Incidents | Purpose |
+|---|---:|---|
+| incidents.json | 6 | Initial prototype development |
+| test_incidents.json | 30 | Development and prompt evaluation |
+| final_incidents.json | 12 | Final model evaluation |
+| Total | 48 | |
+
+## Incident Scenarios
+
+The datasets represent banking production support incidents
+with simulated operational logs, expected diagnoses and
+reference evidence.
+
+## Data Privacy
+
+All incidents and logs are fictional. No confidential
+banking records, customer information or actual production
+logs are included.
+
+## Evaluation Limitations
+
+The datasets were created for prototype evaluation and
+have not been independently annotated or validated by
+external participants.
+
+The benchmark evaluates AI diagnosis performance and
+does not establish usability improvements through a
+formal human-participant study.
